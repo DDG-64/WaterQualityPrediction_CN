@@ -1,0 +1,15 @@
+earthengine-api
+pandas
+numpy
+scipy
+Pillow
+torch
+python-dotenv
+openpyxl
+chardet
+scikit-learn
+tqdm
+matplotlib
+geopandas
+shapely
+pyyaml

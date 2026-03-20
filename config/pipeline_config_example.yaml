@@ -1,0 +1,81 @@
+# ============================================================
+# Water Quality Prediction - Pipeline Configuration
+# ============================================================
+# Copy this file to config/pipeline_config.yaml and edit paths.
+# Used by:
+#   python data_download/run_download.py --config config/pipeline_config.yaml
+#   python data_processing/run_pipeline.py --config config/pipeline_config.yaml
+
+# ── GEE Download Settings ─────────────────────────────────────
+gee_project_id: your-gee-project-id     # or set GEE_PROJECT_ID env var
+buffer_half_side_m: 2500                 # 5km x 5km square buffer
+
+# CAMS download
+cams_input_file: samples/sample_stations_cams.xlsx
+cams_output_dir: output/cams
+cams_start_date: "2021-01-01"
+cams_end_date: "2024-12-31"
+
+# ERA5 download
+era5_input_file: data/station_list.csv
+era5_output_dir: output/era5
+era5_max_workers: 20
+
+# Dynamic World download
+dw_input_file: data/station_list.csv
+dw_output_file: output/land_use.csv
+dw_max_threads: 20
+
+# Population download
+population_input_folder: data/station_csvs
+population_output_folder: output/population_raw
+population_max_workers: 10
+
+# ── Data Processing Settings ──────────────────────────────────
+
+# Step 0: Merge ERA5 batches
+era5_batch1_folder: output/era5_batch1
+era5_batch2_folder: output/era5_batch2
+era5_merged_folder: output/era5_merged
+
+# Step 1: ERA5 features
+era5_features_folder: output/era5_features
+num_gpus: 1
+max_workers_era5: 4
+
+# Step 2: CAMS encoding
+cams_raw_folder: output/cams
+cams_utf8_folder: output/cams_utf8
+
+# Step 3: CAMS align
+cams_aligned_folder: output/cams_aligned
+
+# Step 4: UTC to local
+era5_local_folder: output/era5_local
+cams_local_folder: output/cams_local
+
+# Step 5: Land use aggregate
+landuse_csv_file: output/land_use.csv
+landuse_monthly_file: output/landuse_monthly.xlsx
+
+# Step 6: Merge all
+wq_folder: data/water_quality
+merged_folder: output/merged
+
+# Step 7: Clean and combine
+cleaned_folder: output/cleaned
+
+# Assign climate zone
+population_raw_folder: output/population_raw
+population_climate_folder: output/population_climate
+climate_shp_file: data/climate_map/气候区划.shp
+
+# Step 8: Add population
+with_population_folder: output/with_population
+
+# Step 9: Statistical yearbook
+yearbook_file: data/data_interpolated.xlsx
+final_dataset_folder: output/final_dataset
+
+# General
+max_workers: 20
